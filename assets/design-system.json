@@ -1,0 +1,224 @@
+{
+  "$schema": "https://schema.org/design-system-profile",
+  "meta": {
+    "name": "Dark Aurora Developer Portfolio Design System",
+    "version": "1.0.0",
+    "sourceReference": "https://irfan-devs.vercel.app/",
+    "description": "A reusable visual design profile extracted from a modern single-page developer portfolio. Use this JSON as Cursor context to generate new sites that share the same look, feel, and structure. It intentionally describes design TOKENS, STYLE, and STRUCTURE only — not the source site's literal copy or imagery.",
+    "intendedUse": "Feed this file to an AI coding assistant so it can replicate the design language consistently across new pages and components.",
+    "personality": ["modern", "playful-professional", "techy", "energetic", "clean", "approachable"],
+    "stackHints": {
+      "cssFramework": "Tailwind CSS (arbitrary values heavily used, e.g. h-[15vh], max-w-[60rem])",
+      "likelyFrameworks": ["React", "Next.js / Vite SPA"],
+      "animationLibraries": ["GSAP or Framer Motion (scroll + floating element motion)"]
+    }
+  },
+
+  "designPrinciples": [
+    "Dark-first UI with a near-black charcoal canvas to make colorful accents pop.",
+    "One vibrant primary (violet) paired with a single bright mint/teal accent reserved for outlined/secondary CTAs.",
+    "Oversized, uppercase display typography used as section anchors and visual rhythm.",
+    "Generous vertical whitespace; sections breathe with large gaps between them.",
+    "Soft, rounded geometry everywhere — full pill buttons and large 24px card radii.",
+    "Depth created with translucent overlays, gradient 'aurora/orb' glows, and floating 3D-style icon elements rather than hard drop shadows.",
+    "Centered, constrained content column (~60rem) on a full-bleed dark background.",
+    "Color-coded chips/badges (red, yellow, green) for status or category accents."
+  ],
+
+  "colorSystem": {
+    "mode": "dark",
+    "background": {
+      "canvas": "#0F1318",
+      "canvasAlt": "#161B23",
+      "surfacePanel": "#1C212A",
+      "overlayScrim": "rgba(0, 0, 0, 0.30)",
+      "surfaceGlassLight": "rgba(255, 255, 255, 0.05)",
+      "surfaceGlassBorder": "rgba(255, 255, 255, 0.20)"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#989898",
+      "onLightSurface": "#161B23",
+      "muted": "rgba(255, 255, 255, 0.6)"
+    },
+    "brand": {
+      "primary": "#6A57E0",
+      "primaryRgb": "106, 87, 224",
+      "primarySoft": "rgba(106, 87, 224, 0.40)",
+      "accent": "#80FFD2",
+      "accentRgb": "128, 255, 210",
+      "accentRole": "Used for outlined/secondary CTA borders and text, and small highlighted labels."
+    },
+    "semanticAccents": {
+      "danger": "#EF4444",
+      "warning": "#FACC15",
+      "success": "#4ADE80",
+      "note": "These three are used as small colored badges/dots/category tags, not as large fills."
+    },
+    "gradients": {
+      "primaryAurora": "linear-gradient(50deg, #B597F6 0%, #96C6EA 100%)",
+      "primaryAuroraUse": "Decorative orb/glow behind hero imagery and feature highlights (violet to sky blue).",
+      "panelSheen": "linear-gradient(90deg, #161B23 0%, #1C212A 100%)",
+      "ctaSuggestion": "linear-gradient(135deg, #6A57E0 0%, #80FFD2 100%) for premium emphasis if needed"
+    },
+    "usageGuidance": {
+      "primaryButton": "Solid violet (#6A57E0) fill with white uppercase label.",
+      "secondaryButton": "Transparent fill, mint/teal (#80FFD2) border + text (outlined pill).",
+      "decorativeGlow": "Place a blurred primaryAurora gradient orb behind focal imagery."
+    }
+  },
+
+  "typography": {
+    "fontFamilies": {
+      "primary": "\"Sora\", sans-serif",
+      "fallback": "ui-sans-serif, system-ui, sans-serif",
+      "characteristics": "Geometric, slightly rounded sans — modern and tech-forward."
+    },
+    "baseFontSize": "16px",
+    "weights": {
+      "extralight": 200,
+      "light": 300,
+      "regular": 400,
+      "semibold": 600,
+      "extrabold": 800
+    },
+    "scale": {
+      "displayXL": { "size": "72px", "weight": 800, "case": "uppercase", "letterSpacing": "1.2px", "use": "Hero section anchor word / largest section titles" },
+      "displayL": { "size": "60px", "weight": 600, "case": "uppercase", "use": "Major section headings (e.g. PROJECTS)" },
+      "displayM": { "size": "48px", "weight": 800, "case": "uppercase / lowercase mix", "lineHeight": "66px", "letterSpacing": "1.2px", "use": "Secondary section headings (e.g. SKILLS)" },
+      "h3": { "size": "30px", "weight": 600, "case": "none", "use": "Sub-section titles (e.g. About Skills)" },
+      "cardTitle": { "size": "24px", "weight": 600, "lineHeight": "32px", "letterSpacing": "0.4px", "use": "Project / card titles" },
+      "bodyLg": { "size": "18px", "weight": 400, "lineHeight": "1.5", "use": "Lead paragraphs (text-justify, max-w ~40rem)" },
+      "body": { "size": "16px", "weight": 400, "lineHeight": "24px", "use": "Default body copy" },
+      "buttonLg": { "size": "16px", "weight": 600, "letterSpacing": "0.4px", "use": "Primary CTA label" },
+      "label": { "size": "12px", "weight": 300, "case": "uppercase", "letterSpacing": "1.1px", "use": "Nav links, small UI labels" },
+      "micro": { "size": "10px", "weight": 600, "case": "uppercase", "letterSpacing": "1px", "use": "Tiny meta labels / chip text" }
+    },
+    "rules": [
+      "Display headings are almost always UPPERCASE with positive letter-spacing.",
+      "Body text stays light (weight 400) and is often justified within a constrained width.",
+      "Use semibold (600) for buttons and card titles; reserve 800 for the biggest display words."
+    ]
+  },
+
+  "spacing": {
+    "system": "Tailwind spacing scale (4px base unit).",
+    "commonGaps": ["gap-1 (4px)", "gap-3 (12px)", "gap-8 (32px)", "gap-10 (40px)", "gap-y-20 (80px between sections)"],
+    "sectionRhythm": "Large vertical separation between sections (~80px / gap-y-20).",
+    "containerPadding": "px-3 to px-5 horizontal; py-10 (40px) for nav/header.",
+    "guidance": "Favor generous whitespace; let large headings and empty space define hierarchy."
+  },
+
+  "layout": {
+    "container": {
+      "maxWidth": "60rem (~960px) centered content column",
+      "narrowContent": "max-w-[40rem] for paragraphs, max-w-[20rem]/[25rem] for media blocks",
+      "alignment": "Centered horizontally on full-bleed dark canvas"
+    },
+    "grid": {
+      "skillsOrLogos": "grid grid-cols-5 gap-5 justify-items-center",
+      "cards": "Responsive grid/flex of project cards with gap-8 to gap-10"
+    },
+    "heroSection": {
+      "height": "~80vh",
+      "structure": "Two-column: left text block (headline + subcopy + CTA pair + social icons), right focal 3D illustration with gradient orb + floating tech icons.",
+      "classesObserved": "hero-section w-full h-[80vh] flex justify-between relative max-w-[60rem]"
+    },
+    "navbar": {
+      "height": "~15vh",
+      "structure": "flex justify-between, logo left, links/hamburger right",
+      "classesObserved": "flex h-[15vh] w-full justify-between px-5 py-10 max-w-[60rem]"
+    },
+    "responsive": {
+      "approach": "Mobile-first Tailwind with max-md: overrides; columns collapse to stacked, widths shift (e.g. w-3/4 max-md:max-w-[20rem] md:w-[30rem]).",
+      "breakpoints": "Standard Tailwind (sm 640, md 768, lg 1024)."
+    }
+  },
+
+  "shape": {
+    "borderRadius": {
+      "pill": "9999px (full — buttons, chips, social icon containers)",
+      "card": "24px (large cards/panels)",
+      "small": "6px (inputs, small tags, image chips)",
+      "medium": "12px",
+      "organicBlob": "30% 70% 70% 30% / 30% 30% 70% 70% (decorative blob shapes)"
+    },
+    "borders": "Thin 1px borders using accent color or translucent white for glass panels.",
+    "elevation": "No heavy box-shadows. Depth comes from gradient glows, translucency, and layered floating elements (z-index stacking)."
+  },
+
+  "components": {
+    "primaryButton": {
+      "shape": "pill (rounded-full)",
+      "fill": "#6A57E0",
+      "text": "#FFFFFF uppercase, weight 600, letterSpacing 0.4px",
+      "padding": "generous vertical/horizontal, full-width within column on hero",
+      "hover": "Subtle brightness/scale increase or glow"
+    },
+    "secondaryButton": {
+      "shape": "pill (rounded-full)",
+      "fill": "transparent",
+      "border": "1px solid #80FFD2",
+      "text": "#80FFD2 uppercase, weight 600",
+      "hover": "Fill with accent or accent glow"
+    },
+    "card": {
+      "radius": "24px",
+      "background": "rgba(255,255,255,0.05) glass OR dark surface #1C212A",
+      "border": "optional 1px rgba(255,255,255,0.2)",
+      "content": "Title (24px/600) + short subtitle + action links (e.g. detail + external)",
+      "behavior": "Often interactive/hover-animated"
+    },
+    "input": {
+      "radius": "6px",
+      "background": "translucent / dark surface",
+      "placeholderStyle": "muted gray, sentence label",
+      "examples": ["name", "email", "phone", "subject text fields + send button"]
+    },
+    "badgeChip": {
+      "radius": "pill or 6px",
+      "colors": ["#EF4444", "#FACC15", "#4ADE80"],
+      "use": "Status dots / category tags / small accents"
+    },
+    "socialIconButton": {
+      "shape": "rounded-full container",
+      "style": "monochrome white icon on transparent/glass background"
+    },
+    "navLink": {
+      "style": "12px uppercase, weight 300, letterSpacing 1.1px, white",
+      "mobile": "Collapses to hamburger menu"
+    }
+  },
+
+  "imageryAndIconography": {
+    "style": "3D rendered / claymorphic illustrations and floating technology logo tiles (e.g. language/framework marks) arranged on orbital paths.",
+    "decorations": ["Blurred gradient aurora orbs behind focal imagery", "Faint concentric orbital ring outlines", "Floating tilted icon tiles with soft rounded corners"],
+    "iconStyle": "Rounded, colorful, slightly skeuomorphic tech icons; monochrome line icons for UI/social.",
+    "note": "Replicate the COMPOSITION and treatment (floating, orbital, glowing), not any specific source artwork."
+  },
+
+  "motion": {
+    "principles": [
+      "Smooth, eased transitions; nothing abrupt.",
+      "Scroll-triggered reveals for sections and headings.",
+      "Continuous gentle floating/parallax on decorative icons and hero illustration (will-change: transform observed).",
+      "Hover micro-interactions on buttons and cards (scale/glow)."
+    ],
+    "easing": "ease-in-out / custom cubic-bezier for organic feel",
+    "performanceHints": "Uses will-change: transform on animated focal elements."
+  },
+
+  "replicationChecklist": [
+    "Set a near-black charcoal canvas (#0F1318) as the base everywhere.",
+    "Load the Sora font; default body weight 400, white text.",
+    "Constrain content to a centered ~60rem column with large vertical gaps (gap-y-20).",
+    "Use one violet primary (#6A57E0) solid pill button + one mint (#80FFD2) outlined pill button as the CTA pattern.",
+    "Anchor each section with an oversized UPPERCASE display heading (48–72px, weight 600–800, letterSpacing ~1.2px).",
+    "Build cards with 24px radius and either glass (rgba white 0.05) or dark (#1C212A) surfaces.",
+    "Add decorative gradient aurora orbs (linear-gradient(50deg, #B597F6, #96C6EA)) behind focal imagery.",
+    "Float colorful rounded tech-icon tiles on subtle orbital rings; animate them gently.",
+    "Use red/yellow/green only as small chips/dots, never large fills.",
+    "Keep depth shadow-free — rely on translucency, glow, and z-layering.",
+    "Make it mobile-first responsive; collapse multi-column layouts to stacked and the nav to a hamburger."
+  ]
+}

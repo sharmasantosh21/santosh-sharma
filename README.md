@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Santosh Sharma — Portfolio
+
+A modern, minimalistic personal portfolio for **Santosh Sharma, Senior Frontend Developer**, built with Next.js. The visual language follows [`assets/design-system.json`](assets/design-system.json) (the "Dark Aurora" design profile) and ships with both **light** (default) and **dark** themes.
+
+## Tech Stack
+
+- **Next.js 16** (App Router) + **React 19** + **TypeScript**
+- **Tailwind CSS v4** (CSS-first config with design tokens)
+- **Motion** (Framer Motion) for scroll reveals & micro-interactions
+- **next-themes** for light/dark mode
+- **lucide-react** + custom SVG brand icons
+
+## Design System
+
+Tokens are defined as CSS variables in `app/globals.css` and exposed to Tailwind via `@theme`:
+
+- **Brand:** violet `#6A57E0` (primary) + teal/mint accent (`#0C9E7F` light · `#80FFD2` dark)
+- **Typography:** Sora, oversized uppercase display headings
+- **Shape:** pill buttons, 24px cards, soft glassy surfaces
+- **Depth:** aurora gradient glows + floating orbital tech tiles (no hard shadows)
+
+## Structure
+
+```
+app/                      App Router entry
+  layout.tsx              Root layout (fonts, theming, nav/footer)
+  page.tsx                Home page (assembles sections)
+  globals.css             Design tokens + Tailwind theme
+  favicon.ico
+components/
+  layout/                 Navbar, Footer
+  sections/               Hero (+ orbit), About, Skills, Experience, Projects, Contact
+  ui/                     Primitives, ThemeProvider, ThemeToggle, brand icons
+lib/
+  data.ts                 All resume content (single source of truth)
+public/                   Static assets served at site root (resume PDF)
+assets/                   Source design-system.json & original resume (reference only)
+Dockerfile / .dockerignore   Container build (Next.js standalone output)
+```
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm run start    # serve production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deployment
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Vercel (recommended):** push to a Git remote and import the repo — zero config.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Docker / any container host (AWS, Render, Kubernetes, etc.):**
 
-## Learn More
+```bash
+docker build -t santosh-portfolio .
+docker run -p 3000:3000 santosh-portfolio
+```
 
-To learn more about Next.js, take a look at the following resources:
+The app builds with Next.js [`output: "standalone"`](https://nextjs.org/docs/app/api-reference/config/next-config-js/output), producing a self-contained `server.js` for minimal production images.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Customising Content
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+All personal/professional data lives in [`lib/data.ts`](lib/data.ts) — edit profile, stats, skills, experience, and projects there.
 
-## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+<!-- Portfolio/
+├─ app/                       # App Router
+│  ├─ layout.tsx · page.tsx · globals.css · favicon.ico
+├─ components/
+│  ├─ layout/                 # navbar.tsx, footer.tsx
+│  ├─ sections/               # hero, hero-orbit, about, skills,
+│  │                          #   experience, projects, contact
+│  └─ ui/                     # index.tsx (primitives), theme-provider,
+│                             #   theme-toggle, icons (brand SVGs)
+├─ lib/data.ts                # all content (single source of truth)
+├─ public/                    # resume PDF (served at site root)
+├─ assets/                    # design-system.json + source resume (reference)
+├─ Dockerfile · .dockerignore # container build
+├─ next.config.ts             # standalone output + hardening
+└─ README.md -->
