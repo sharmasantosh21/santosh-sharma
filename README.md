@@ -81,3 +81,5 @@ All personal/professional data lives in [`lib/data.ts`](lib/data.ts) — edit pr
 ├─ Dockerfile · .dockerignore # container build
 ├─ next.config.ts             # standalone output + hardening
 └─ README.md -->
+
+
