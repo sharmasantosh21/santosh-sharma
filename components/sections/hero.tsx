@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import { ArrowUpRight, Download } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/icons";
 import { Container } from "@/components/ui";
+import { RotatingText } from "@/components/ui/rotating-text";
 import { HeroOrbit } from "@/components/sections/hero-orbit";
 import { profile, stats } from "@/lib/data";
 
@@ -39,9 +40,10 @@ export function Hero() {
           >
             Hi, I&apos;m {profile.name.split(" ")[0]}
             <br />
-            <span className="bg-gradient-to-r from-brand to-accent bg-clip-text text-transparent">
-              {profile.role}
-            </span>
+            <RotatingText
+              words={profile.roles}
+              className="bg-gradient-to-r from-brand to-accent bg-clip-text text-transparent"
+            />
           </motion.h1>
 
           <motion.p

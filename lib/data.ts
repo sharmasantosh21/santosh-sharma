@@ -1,6 +1,7 @@
 export const profile = {
   name: "Santosh Sharma",
-  role: "A Web Developer",
+  role: "Web Developer",
+  roles: ["Web Developer", "AI Engineer"],
   monogram: "SS",
   tagline: "I build fast, accessible, performance-first web experiences.",
   summary:
